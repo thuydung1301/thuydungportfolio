@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hán Nguyễn Thuỳ Dung Portfolio</title>
+    <!-- Google Fonts: Nunito cho nét chữ tròn trịa & Fraunces cho tiêu đề cổ điển kiểu Ghibli -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Hệ màu tươi sáng từ khu vườn cúc họa mi nắng ấm */
+            --forest-green: #0A1E11; /* Tông lục rêu thẫm nhất cho độ tương phản chữ tuyệt đối */
+            --leaf-green: #1F4229;   /* Tông lục đậm cho tiêu đề phụ */
+            --sky-blue: #1A365D;     /* Xanh dương đậm tương phản sắc sảo */
+            --daisy-pink: #E08F8F;   /* Hồng cúc cosmos ấm áp */
+            --pale-pink: #FFF0F2;
+            --sun-yellow: #D9A02B;   /* Vàng ấm đậm đà */
+            --pure-white: #FFFFFF;
+            
+            /* Bo góc nhộng (capsule) thiên nhiên mềm mại */
+            --capsule-radius: 50px;
+            --card-radius: 28px;
+            
+            /* KHỐI GLASS TRONG SUỐT THÊM 70%: Giảm opacity từ 0.42 xuống 0.13 để đạt độ trong vắt */
+            --glass-bg: rgba(255, 255, 255, 0.13); 
+            --glass-border: rgba(255, 255, 255, 0.35);
+            --glass-blur: blur(25px) saturate(120%);
+            
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow: 0 15px 40px rgba(11, 25, 17, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--forest-green);
+            background-color: #0c1a12;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* LỚP LÀM TỐI NỀN ĐI 20% (rgba 0.20) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.20)), url('back.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -2;
+        }
+
+        /* Cánh hoa rơi rải rác tự động tạo cảm giác mộng mơ */
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            z-index: 10;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hiệu ứng hoa lấp lánh bay theo trỏ chuột */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.8));
+            animation: sparkleAnim 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--mx), var(--my)) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Định dạng các font tiêu đề theo kiểu Fraunces của Ghibli */
+        h1, h2, h3, h4, .logo, .section-title, .assignment-title, .stat-num {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* Thanh Menu Điều Hướng Dạng Nhộng mờ sương trong suốt */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 12px 35px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--capsule-radius);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            top: 10px;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.45);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--leaf-green);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--leaf-green);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--forest-green);
+            text-shadow: 0 0 8px rgba(79, 121, 86, 0.2);
+        }
+
+        /* Nút liên kết Google Drive dạng nhộng */
+        .btn-drive {
+            background: linear-gradient(135deg, var(--leaf-green) 0%, var(--sky-blue) 100%);
+            color: var(--pure-white);
+            padding: 10px 24px;
+            border-radius: var(--capsule-radius);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(79, 121, 86, 0.2);
+            transition: var(--transition);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-drive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 121, 86, 0.35);
+            filter: brightness(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 160px 8% 80px 8%;
+            gap: 4%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* ÉP BỐ CỤC: Thu hẹp cột thông tin bên trái để mở rộng không gian cho ảnh */
+        .hero-content {
+            flex: 0.75;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--forest-green);
+            padding: 8px 18px;
+            border-radius: var(--capsule-radius);
+            width: fit-content;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-name {
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--forest-green);
+        }
+
+        .hero-name span {
+            color: var(--sky-blue);
+        }
+
+        .hero-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 0.98rem;
+            color: var(--forest-green);
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .meta-tag {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: var(--capsule-radius);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            width: fit-content;
+        }
+
+        .meta-tag span {
+            color: var(--daisy-pink);
+        }
+
+        /* PHẦN ẢNH: Mở rộng diện tích để hiển thị ảnh ngang Full Size lộng lẫy */
+        .hero-image-wrapper {
+            flex: 1.25;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Thẻ ảnh ngang bo góc nhẹ mờ sương trong suốt */
+        .hero-avatar-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 16px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            transform: rotate(1deg);
+            transition: var(--transition);
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .hero-avatar-card:hover {
+            transform: rotate(0deg) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Hiển thị Full Size trọn vẹn khung tranh hoa cúc */
+        .hero-avatar {
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 130px;
+            height: 32px;
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            border-left: 1px dashed rgba(255, 255, 255, 0.6);
+            border-right: 1px dashed rgba(255, 255, 255, 0.6);
+        }
+
+        /* Các mục Section */
+        .section {
+            padding: 110px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 65px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* CHỮ NGOÀI NỀN: Trắng tinh khiết giúp đọc tốt trên nền ảnh tối hơn 20% */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--pure-white);
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-subtitle {
+            color: var(--pale-pink); /* Sắc hồng mộc mạc nổi bật ngoài nền ảnh */
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section Giới thiệu (About) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* BẢN THÂN CŨNG CHO VÀO BOX: Tạo hiệu ứng glass mờ trong suốt cao cấp */
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 35px;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        /* Cập nhật màu chữ lục thẫm sắc nét bên trong hộp kính mờ */
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--forest-green);
+            text-align: justify;
+            line-height: 1.75;
+            font-weight: 600;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 28px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 35px rgba(79, 121, 86, 0.15);
+        }
+
+        .about-card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .about-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--leaf-green);
+        }
+
+        .about-card-desc {
+            font-size: 0.9rem;
+            color: var(--forest-green);
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* Banner kêu gọi hành động Google Drive trước phần Bài tập */
+        .cta-banner {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            padding: 45px;
+            text-align: center;
+            margin: 40px auto 70px auto;
+            max-width: 950px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .cta-banner h3 {
+            font-size: 1.9rem;
+            color: var(--forest-green);
+        }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: var(--leaf-green);
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        /* Section Bài tập / Dự án cá nhân */
+        /* CÂN ĐỐI NÚT BÀI TẬP: Thiết lập lưới 3 cột hoàn chỉnh, cân 3 bài trên, 3 bài dưới */
+        .portfolio-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 950px;
+            margin: 0 auto 45px auto;
+        }
+
+        /* Nút chọn Tab */
+        .tab-btn {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            color: var(--leaf-green);
+            padding: 12px 26px;
+            border-radius: var(--capsule-radius);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--leaf-green);
+            color: var(--forest-green);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--leaf-green) 0%, var(--sky-blue) 100%);
+            color: var(--pure-white);
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(79, 121, 86, 0.25);
+        }
+
+        /* Khung hiển thị nội dung bài tập */
+        .assignment-display {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            min-height: 500px;
+            transition: var(--transition);
+        }
+
+        .assignment-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .assignment-content.active {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 45px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .assignment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .assignment-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--sky-blue);
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .assignment-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--forest-green);
+            line-height: 1.25;
+        }
+
+        .assignment-desc {
+            color: var(--forest-green);
+            font-size: 1.05rem;
+            text-align: justify;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        /* Các mục cấu trúc chi tiết: Mục tiêu, Quá trình, Bài học */
+        .assignment-block {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 10px;
+        }
+
+        .block-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.15rem;
+            color: var(--leaf-green);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .block-text {
+            font-size: 0.95rem;
+            color: var(--forest-green);
+            line-height: 1.6;
+            font-weight: 600;
+            text-align: justify;
+        }
+
+        /* Khung visual của bài tập */
+        .assignment-visual {
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: var(--card-radius);
+            padding: 35px;
+            border: 1px dashed var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 22px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* SỬA LỖI MẤT SỐ: Cố định vị trí nằm gọn trong khung không bị cắt rìa */
+        .visual-accent-1 {
+            position: absolute;
+            top: 15px;
+            right: 20px; 
+            font-size: 4.5rem;
+            opacity: 0.15;
+            font-family: 'Fraunces', serif;
+            color: var(--leaf-green);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .visual-card {
+            background: var(--pure-white);
+            padding: 22px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--leaf-green);
+            border-top: 1px solid rgba(79, 121, 86, 0.05);
+            border-right: 1px solid rgba(79, 121, 86, 0.05);
+            border-bottom: 1px solid rgba(79, 121, 86, 0.05);
+        }
+
+        .visual-card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--leaf-green);
+        }
+
+        .visual-card-desc {
+            font-size: 0.85rem;
+            color: var(--forest-green);
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* --- PHẦN STYLE TƯƠNG TÁC CHO TỪNG BÀI TẬP --- */
+        /* Bài 1: Cây thư mục */
+        .folder-tree {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--forest-green);
+            cursor: pointer;
+            user-select: none;
+        }
+        .tree-node {
+            margin-left: 15px;
+            display: none;
+            border-left: 1px dashed rgba(79, 121, 86, 0.4);
+            padding-left: 10px;
+        }
+        .tree-node.expanded {
+            display: block;
+        }
+        .folder-toggle::before {
+            content: "📁 ";
+        }
+        .folder-toggle.open::before {
+            content: "📂 ";
+        }
+
+        /* Bài 2: Bảng chi tiết */
+        .sources-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        .sources-table th, .sources-table td {
+            border: 1px solid rgba(79, 121, 86, 0.15);
+            padding: 8px;
+            text-align: left;
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+        .sources-table th {
+            background-color: rgba(79, 121, 86, 0.1);
+            font-weight: 700;
+            color: var(--leaf-green);
+        }
+        .source-row {
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .source-row:hover {
+            background: rgba(79, 121, 86, 0.08);
+        }
+        .source-detail-box {
+            background: var(--pale-pink);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            border: 1px solid rgba(224, 143, 143, 0.3);
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* Bài 3: Giả lập Prompt */
+        .prompt-simulator {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        .sim-tabs {
+            display: flex;
+            gap: 5px;
+        }
+        .sim-tab-btn {
+            flex: 1;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1px solid rgba(79, 121, 86, 0.2);
+            background: var(--pure-white);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            transition: var(--transition);
+        }
+        .sim-tab-btn.active {
+            background: var(--leaf-green);
+            color: var(--pure-white);
+        }
+        .sim-window {
+            background: #0f1d13;
+            color: #a4e4b4;
+            padding: 15px;
+            border-radius: 14px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            min-height: 120px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Bài 4: Lật nhật ký */
+        .journal-notebook {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .journal-header-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .j-tab {
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(79, 121, 86, 0.15);
+        }
+        .j-tab.active {
+            background: var(--daisy-pink);
+            color: var(--pure-white);
+        }
+        .journal-page-content {
+            background: #fffdf9;
+            border: 1px solid #e1dcd3;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 100px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        /* Bài 5: Trình duyệt slide */
+        .slide-browser {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slide-preview-frame {
+            background: var(--pure-white);
+            border: 1px solid rgba(79, 121, 86, 0.15);
+            border-radius: 16px;
+            padding: 15px;
+            min-height: 150px;
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .slide-tag {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            background: var(--pale-pink);
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--daisy-pink);
+        }
+        .slide-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .slide-ctrl-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Bài 6: Lật thẻ */
+        .principle-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .p-card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(79, 121, 86, 0.15);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .p-card:hover {
+            border-color: var(--daisy-pink);
+        }
+        .p-card-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--leaf-green);
+        }
+        .p-card-desc {
+            font-size: 0.72rem;
+            color: var(--forest-green);
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Section Tổng kết (Reflection) */
+        .reflection-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: 40px;
+            padding: 55px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 45px;
+        }
+
+        .reflection-essay {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* CHỮ TRONG BOX: Chuyển sang màu lục thẫm tương phản xuất sắc */
+        .reflection-essay p {
+            font-size: 1.05rem;
+            color: var(--forest-green);
+            text-align: justify;
+            line-height: 1.75;
+            font-weight: 600;
+        }
+
+        .reflection-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 28px;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-box:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.02);
+        }
+
+        .stat-num {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 6px;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: var(--forest-green);
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        /* Chân trang */
+        footer {
+            /* TỐI ƯU CHÂN TRANG: Tăng độ mờ đục cao và sử dụng màu chữ trắng sáng để giải quyết lỗi tương phản hiển thị */
+            background-color: rgba(11, 23, 15, 0.97); 
+            backdrop-filter: blur(25px);
+            border-top: 2px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 60px 8% 45px 8%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.9rem;
+            color: var(--pure-white);
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--daisy-pink);
+        }
+
+        .footer-info {
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #C1D0C6;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.15);
+            margin-bottom: 35px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Thích ứng thiết bị di động */
+        @media (max-width: 991px) {
+            .hero {
+                flex-direction: column-reverse; 
+                text-align: center;
+                padding-top: 150px;
+                gap: 55px;
+            }
+
+            .hero-content {
+                align-items: center;
+                max-width: 100%;
+            }
+
+            .hero-desc {
+                margin: 0 auto;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assignment-content.active {
+                grid-template-columns: 1fr;
+            }
+
+            .reflection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .portfolio-tabs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 25px;
+                width: 95%;
+            }
+            nav {
+                display: none;
+            }
+            .section {
+                padding: 70px 5%;
+            }
+            .assignment-display {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cánh hoa rơi rải rác tự động tạo cảm giác mộng mơ của khu vườn -->
+    <div id="petal-container"></div>
+
+    <!-- Thanh Điều Hướng Dạng Nhộng (Capsule) mờ đục cao -->
+    <header id="header">
+        <a href="#" class="logo">HNTD<span>.</span></a>
+        <nav>
+            <a href="#about">Giới thiệu</a>
+            <a href="#assignments">Bài thực hành</a>
+            <a href="#reflection">Tổng kết</a>
+            <a href="https://drive.google.com/drive/folders/1GVH95kGkNFcrXslbkO941jVvzftgLxwu?usp=drive_link" target="_blank" class="btn-drive">
+                Xem bài tập trên GG drive
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span>🌸</span> HỌC PHẦN CÔNG NGHỆ SỐ & AI
+            </div>
+            <h1 class="hero-name">
+                Hán Nguyễn<br><span>Thuỳ Dung</span>
+            </h1>
+            <p class="hero-title">Sinh viên Ngôn ngữ & Văn hoá Nhật Bản</p>
+            <p class="hero-desc">
+                Chào mừng bạn tới Digital Portfolio cá nhân của mình. Đây là nơi lưu giữ, hệ thống hóa và nhìn nhận lại những nỗ lực nghiên cứu, học tập và ứng dụng công nghệ trí tuệ nhân tạo có trách nhiệm trong hành trình học tập số.
+            </p>
+            
+            <div class="hero-meta">
+                <div class="meta-tag">
+                    <span>🌼</span> ĐH Ngoại Ngữ - ĐHQGHN
+                </div>
+                <div class="meta-tag">
+                    <span>🆔</span> Mã sinh viên: 25042071
+                </div>
+                <div class="meta-tag">
+                    <span>📖</span> Lớp: 25J11
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="hero-avatar-card">
+                <div class="tape"></div>
+                <img src="Hình 1.jpg" alt="Avatar Hán Nguyễn Thuỳ Dung" class="hero-avatar">
+            </div>
+        </div>
+    </section>
+
+    <!-- Giới thiệu (About Me) -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <span class="section-subtitle">Chân dung cá nhân</span>
+            <h2 class="section-title">Về Bản thân</h2>
+        </div>
+
+        <div class="about-grid">
+            <!-- BẢN THÂN CŨNG CHO VÀO BOX: Tạo hiệu ứng glass mờ đục và trong suốt 70% tuyệt đẹp -->
+            <div class="about-text">
+                <p>
+                    Mình hiện đang là sinh viên chuyên ngành Ngôn ngữ và Văn hoá Nhật Bản tại Trường Đại học Ngoại ngữ - Đại học Quốc gia Hà Nội. Sinh ra và học tập trong kỷ nguyên chuyển đổi số, mình luôn tự nhủ rằng ngôn ngữ không chỉ là một công cụ giao lưu văn hóa thuần túy, mà cần phải được nuôi dưỡng bằng sức mạnh của công nghệ hiện đại để mở ra cánh cửa tri thức bản địa rộng lớn hơn.
+                </p>
+                <p>
+                    <strong>🎯 Mục tiêu học tập cá nhân:</strong> Không ngừng làm chủ các kỹ năng số thiết yếu, xây dựng thói quen quản trị dữ liệu học thuật khoa học và tìm hiểu cách ứng dụng hệ sinh thái Generative AI như một "người đồng hành thông minh" để tối ưu hóa hiệu năng dịch thuật, tra cứu và nghiên cứu văn hóa Nhật Bản.
+                </p>
+                <p>
+                    <strong>🚀 Định hướng phát triển tương lai:</strong> Trở thành một chuyên gia ngôn ngữ Nhật Bản năng động, biết tích hợp tư duy công nghệ để phát triển các phương pháp giảng dạy hiện đại, dịch thuật tự nhiên và tiếp cận trực tiếp nguồn tài nguyên tri thức số chất lượng cao từ đất nước Mặt Trời Mọc.
+                </p>
+            </div>
+
+            <div class="about-cards">
+                <div class="about-card">
+                    <span class="about-card-icon">🇯🇵</span>
+                    <h3 class="about-card-title">Ngôn ngữ Nhật</h3>
+                    <p class="about-card-desc">Khám phá chiều sâu văn hóa và xã hội Nhật Bản thông qua lăng kính công nghệ của mình.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-card-icon">🧠</span>
+                    <h3 class="about-card-title">Kỹ nghệ Prompt</h3>
+                    <p class="about-card-desc">Thiết kế cấu trúc dòng lệnh học thuật có chiều sâu để tối ưu hiệu suất AI.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-card-icon">🤝</span>
+                    <h3 class="about-card-title">Hợp tác đám mây</h3>
+                    <p class="about-card-desc">Làm việc nhóm đồng bộ và quản lý tiến độ khoa học thông qua đám mây.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-card-icon">🛡️</span>
+                    <h3 class="about-card-title">Liêm chính số</h3>
+                    <p class="about-card-desc">Nói không với đạo văn, sử dụng trí tuệ nhân tạo một cách minh bạch và tự chủ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bài tập thực hành -->
+    <section class="section" id="assignments">
+        <div class="section-header">
+            <span class="section-subtitle">Minh chứng kết quả</span>
+            <h2 class="section-title">Dự án & Bài thực hành</h2>
+        </div>
+
+        <!-- Banner kêu gọi hành động Google Drive trước phần Bài tập -->
+        <div class="cta-banner">
+            <h3>📂 Không gian Học tập Google Drive</h3>
+            <p>Để đánh giá toàn bộ cấu trúc thư mục thực nghiệm, dữ liệu thô, báo cáo cá nhân và kịch bản slide đầy đủ, mời bạn truy cập trực tiếp vào không gian lưu trữ học tập của mình.</p>
+            <a href="https://drive.google.com/drive/folders/1GVH95kGkNFcrXslbkO941jVvzftgLxwu?usp=drive_link" target="_blank" class="btn-drive">
+                Xem bài tập trên GG drive
+            </a>
+        </div>
+
+        <!-- Các Tab Bài tập (LƯỚI CÂN ĐỐI 3 TRÊN 3 DƯỚI) -->
+        <div class="portfolio-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'assignment-1')">Bài 1: Tổ chức file</button>
+            <button class="tab-btn" onclick="switchTab(event, 'assignment-2')">Bài 2: Nghiên cứu Onsen</button>
+            <button class="tab-btn" onclick="switchTab(event, 'assignment-3')">Bài 3: Kỹ thuật Prompt</button>
+            <button class="tab-btn" onclick="switchTab(event, 'assignment-4')">Bài 4: Dự án nhóm</button>
+            <button class="tab-btn" onclick="switchTab(event, 'assignment-5')">Bài 5: AI sáng tạo</button>
+            <button class="tab-btn" onclick="switchTab(event, 'assignment-6')">Bài 6: AI trách nhiệm</button>
+        </div>
+
+        <!-- Khung hiển thị nội dung -->
+        <div class="assignment-display">
+            
+            <!-- Bài 1 -->
+            <div id="assignment-1" class="assignment-content active">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 1</span>
+                    <h3 class="assignment-title">Thiết lập cấu trúc lưu trữ và tối ưu hóa tệp dữ liệu</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Hình thành thói quen quản trị dữ liệu số khoa học. Thiết lập một cấu trúc cây thư mục logic, mạch lạc trên máy tính cá nhân để chuẩn bị không gian lưu trữ tối ưu cho toàn bộ khóa học, giúp việc truy xuất và sao lưu dữ liệu diễn ra nhanh chóng.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Mình tiến hành quy hoạch ổ đĩa D, tạo lập thư mục gốc viết liền không dấu đúng chuẩn <code>Thuchanh_HanNguyenThuyDung</code>. Tiếp đó, phân tách rõ rệt giữa thư mục chứa tài liệu tham khảo nghiên cứu (<code>TaiLieu</code>) và tệp văn bản quản trị tiến độ (<code>Ghichuquantrong.txt</code>, <code>DiChuyen.txt</code>).</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">Việc lưu trữ ngẫu hứng, đặt tên tệp tùy tiện trên Desktop sẽ làm phân mảnh sự tập trung và lãng phí thời gian tìm kiếm. Quy hoạch cấu trúc thư mục logic ngay từ đầu chính là bước giải phóng không gian tư duy quan trọng nhất của mình.</div>
+                    </div>
+                </div>
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">01</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--leaf-green); margin-bottom: 5px;">Mô phỏng cấu trúc cây tương tác:</h4>
+                    <p style="font-size: 0.75rem; font-style: italic; color: var(--forest-green); margin-bottom: 10px;">(Hãy nhấp chuột vào thư mục màu vàng bên dưới để mở/đóng tệp)</p>
+                    <div class="visual-card">
+                        <div class="folder-tree">
+                            <div class="folder-toggle" onclick="toggleTree(this, 'node-D')"> Ổ đĩa New Volume (D:)</div>
+                            <div id="node-D" class="tree-node expanded">
+                                <div class="folder-toggle" onclick="toggleTree(this, 'node-Han')"> Thuchanh_HanNguyenThuyDung</div>
+                                <div id="node-Han" class="tree-node expanded">
+                                    <div class="folder-toggle" onclick="toggleTree(this, 'node-TaiLieu')"> TaiLieu (Chứa tài liệu thô)</div>
+                                    <div id="node-TaiLieu" class="tree-node">
+                                        <div>📄 Onsen_Culture_Japan.pdf</div>
+                                        <div>📄 AI_in_Education_Note.docx</div>
+                                    </div>
+                                    <div>📄 Ghichuquantrong.txt (0 KB)</div>
+                                    <div>📄 DiChuyen.txt (File di chuyển thử nghiệm)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 2 -->
+            <div id="assignment-2" class="assignment-content">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 2</span>
+                    <h3 class="assignment-title">Tìm kiếm học thuật và thẩm định nguồn lực Onsen</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Sử dụng thành thạo các toán tử tìm kiếm chuyên sâu trên cơ sở dữ liệu học thuật Google Scholar. Đồng thời xây dựng ma trận đánh giá uy tín nguồn tài liệu để phục vụ việc nghiên cứu đề tài: "Vai trò của Onsen trong giao tiếp xã hội ở Nhật Bản".</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Mình áp dụng các toán tử tìm kiếm chính xác như <code>"onsen culture Japan"</code>, <code>"naked communication"</code>, <code>"social interaction"</code> để sàng lọc tài nguyên học thuật. Từ đó, xây dựng bảng thẩm định 10 nguồn tài liệu tiêu biểu dựa trên: phương pháp khoa học, tác giả, nơi xuất bản, số lượng trích dẫn và tính cập nhật.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">Không phải thông tin nào trên Internet cũng đáng tin cậy. Việc phân tích và lập bảng đối chiếu nguồn giúp mình xây dựng một nền móng kiến thức học thuật vững vàng, có kiểm chứng, từ đó tránh được các lỗi đạo văn vô ý.</div>
+                    </div>
+                </div>
+                <!-- HIỂN THỊ ĐẦY ĐỦ 10 TÀI LIỆU KHÔNG THIẾU TÀI LIỆU NÀO -->
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">02</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green); margin-bottom: 5px;">Thẩm định đầy đủ 10 nguồn học thuật:</h4>
+                    <p style="font-size: 0.72rem; font-style: italic; color: var(--forest-green); margin-bottom: 5px;">(Hãy nhấp vào tài liệu bất kỳ để mở rộng thẩm định khoa học chi tiết)</p>
+                    <div style="max-height: 280px; overflow-y: auto; border: 1px solid rgba(79, 121, 86, 0.15); border-radius: 12px; padding: 5px; background: rgba(255,255,255,0.4);">
+                        <table class="sources-table">
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tài liệu học thuật</th>
+                                    <th>Độ tin cậy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="source-row" onclick="showSourceDetail('src-1')"><td>1</td><td>Clark (1994) - Japan: View from Bath</td><td>Cao</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-2')"><td>2</td><td>Hadfield (2006) - Social Interaction</td><td>Cao</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-3')"><td>3</td><td>Hendry (2012) - Japanese Society</td><td>Cao</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-4')"><td>4</td><td>Koga (2013) - Meaning of Bathing</td><td>Cao</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-5')"><td>5</td><td>Allison (1994) - Nightwork</td><td>Cao</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-6')"><td>6</td><td>Ashkenazi (2000) - Food Culture</td><td>Trung bình</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-7')"><td>7</td><td>JNTO - Onsen in Japan Web</td><td>Trung bình</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-8')"><td>8</td><td>Nippon.com - Japanese Articles</td><td>Trung bình</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-9')"><td>9</td><td>Japan Guide - Onsen Guide</td><td>Trung bình</td></tr>
+                                <tr class="source-row" onclick="showSourceDetail('src-10')"><td>10</td><td>Rothbaum (2000) - Cultural nature</td><td>Cao</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Khung lật mở chi tiết hiển thị tự động bằng JS bên dưới -->
+                    <div id="src-1" class="source-detail-box" style="display:block;">
+                        <strong>1. Clark (1994) [Cao]:</strong> Nghiên cứu xã hội học kinh điển về tắm chung ở Nhật. Phương pháp thực chứng rõ ràng, trích dẫn nhiều, uy tín học thuật cao.
+                    </div>
+                    <div id="src-2" class="source-detail-box">
+                        <strong>2. Hadfield (2006) [Cao]:</strong> Phân tích sâu sắc về giao tiếp xã hội thực tế tại Nhật Bản, làm nổi bật vai trò Onsen trong kết nối phi chính thức.
+                    </div>
+                    <div id="src-3" class="source-detail-box">
+                        <strong>3. Hendry (2012) [Cao]:</strong> Sách chuyên khảo cung cấp khung lý thuyết lý luận rất vững chắc về cấu trúc xã hội Nhật Bản hiện đại.
+                    </div>
+                    <div id="src-4" class="source-detail-box">
+                        <strong>4. Koga (2013) [Cao]:</strong> Bài báo khoa học khảo cứu chuyên sâu về mặt ý nghĩa văn hóa của hoạt động tắm chung Onsen ở thời kỳ đổi mới.
+                    </div>
+                    <div id="src-5" class="source-detail-box">
+                        <strong>5. Allison (1994) [Cao]:</strong> Khảo sát văn hóa và tâm lý hành vi giao tiếp không rào cản trong các sinh hoạt thư giãn cộng đồng Nhật Bản.
+                    </div>
+                    <div id="src-6" class="source-detail-box">
+                        <strong>6. Ashkenazi (2000) [Trung bình]:</strong> Nội dung cung cấp cái nhìn mộc mạc tuy nhiên một số khảo sát xã hội học thực tế đã hơi cũ so với các tài liệu mới.
+                    </div>
+                    <div id="src-7" class="source-detail-box">
+                        <strong>7. JNTO [Trung bình]:</strong> Chuyên trang Cơ quan Du lịch Quốc gia Nhật. Thông tin chính thống, dễ tiếp cận nhưng mang tính quảng bá du lịch hơn là nghiên cứu.
+                    </div>
+                    <div id="src-8" class="source-detail-box">
+                        <strong>8. Nippon.com [Trung bình]:</strong> Bài viết phổ quát, gần gũi với đại chúng, độ xác thực thực tiễn cao nhưng tính hàn lâm học thuật chưa sâu.
+                    </div>
+                    <div id="src-9" class="source-detail-box">
+                        <strong>9. Japan Guide [Trung bình]:</strong> Hướng dẫn hành vi ứng xử thực tế tại Onsen rất bổ ích nhưng chỉ mang tính chất cẩm nang trải nghiệm trực quan.
+                    </div>
+                    <div id="src-10" class="source-detail-box">
+                        <strong>10. Rothbaum (2000) [Cao]:</strong> Có phương pháp khoa học chặt chẽ, trích dẫn học thuật đầy đủ về tâm lý phát triển và khác biệt hành vi văn hóa.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 3 -->
+            <div id="assignment-3" class="assignment-content">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 3</span>
+                    <h3 class="assignment-title">Phân tích kỹ nghệ thiết lập Prompt hiệu quả cho AI</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Làm chủ kỹ thuật thiết kế Prompt (Prompt Engineering) để tương tác hiệu quả với các mô hình ngôn ngữ lớn (LLM). Thực nghiệm tóm tắt tài liệu khoa học, giải thích khái niệm học thuật và khởi tạo bộ đề ôn tập Lịch sử.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Mình thực hiện thử nghiệm so sánh 3 cấp độ câu lệnh: Cơ bản (thiếu chiều sâu), Cải tiến (bổ sung từ khóa giới hạn) và Nâng cao (quy định rõ vai trò chuyên gia, các bước phân tích Chain-of-thought và điều chỉnh văn phong theo từng đối tượng người đọc).</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">Chất lượng câu trả lời của AI phản ánh trực tiếp năng lực tư duy, đặt vấn đề của con người. Prompt càng chi tiết, có cấu trúc phân vai và ràng buộc rõ ràng thì AI phản hồi càng chính xác và hữu dụng cho mình.</div>
+                    </div>
+                </div>
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">03</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green); margin-bottom: 5px;">Trình giả lập Prompt tương tác:</h4>
+                    <p style="font-size: 0.75rem; font-style: italic; color: var(--forest-green); margin-bottom: 10px;">(Hãy nhấn chọn cấp độ Prompt để xem kết quả AI trả về tương ứng)</p>
+                    <div class="prompt-simulator">
+                        <div class="sim-tabs">
+                            <button class="sim-tab-btn active" onclick="simulatePrompt(this, 'basic')">Cơ bản</button>
+                            <button class="sim-tab-btn" onclick="simulatePrompt(this, 'improved')">Cải tiến</button>
+                            <button class="sim-tab-btn" onclick="simulatePrompt(this, 'advanced')">Nâng cao</button>
+                        </div>
+                        <div id="sim-window" class="sim-window">
+                            <strong>Prompt cơ bản:</strong> "Giải thích AI là gì."<br><br>
+                            <strong>AI phản hồi:</strong> AI là trí tuệ nhân tạo do con người tạo ra để mô phỏng suy nghĩ của con người... (Khá ngắn gọn, chung chung và thiếu ví dụ thực tế).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 4 -->
+            <div id="assignment-4" class="assignment-content">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 4</span>
+                    <h3 class="assignment-title">Mô hình hợp tác trực tuyến và Nhật ký thực hiện</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Làm chủ quy trình phối hợp dự án nhóm trên nền tảng số. Ứng dụng đồng bộ hệ sinh thái Google Drive (lưu trữ), Google Docs (đồng soạn thảo) và Microsoft OneNote (ghi chú công việc cá nhân) để đảm bảo tiến độ công việc.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Nhóm mình cùng xây dựng đề tài về "Ứng dụng trí tuệ nhân tạo trong giáo dục và ngoại ngữ". Cá nhân mình chịu trách nhiệm tìm kiếm tài liệu, biên soạn nội dung, ghi chú tiến độ tuần tự và lưu trữ có hệ thống trong suốt nhật ký 7 ngày.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">Làm việc nhóm online khó nhất không phải ở công cụ, mà là việc quản lý thời gian đồng nhất giữa các thành viên. Khai thác sức mạnh đồng bộ đám mây giúp giảm thiểu sai lệch thông tin và tối ưu hóa năng suất tập thể.</div>
+                    </div>
+                </div>
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">04</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green); margin-bottom: 5px;">Nhật ký lật trang tương tác:</h4>
+                    <p style="font-size: 0.75rem; font-style: italic; color: var(--forest-green); margin-bottom: 10px;">(Chọn ngày để lật xem nội dung công việc cụ thể)</p>
+                    <div class="journal-notebook">
+                        <div class="journal-header-tabs">
+                            <button class="j-tab active" onclick="flipJournal(this, 'day-1')">Ngày 1</button>
+                            <button class="j-tab" onclick="flipJournal(this, 'day-3')">Ngày 3</button>
+                            <button class="j-tab" onclick="flipJournal(this, 'day-5')">Ngày 5</button>
+                            <button class="j-tab" onclick="flipJournal(this, 'day-7')">Ngày 7</button>
+                        </div>
+                        <div id="journal-content" class="journal-page-content">
+                            <strong>Ngày 1:</strong> Nhận nhiệm vụ tìm kiếm tài liệu từ nhóm trưởng. Thiết lập thư mục chia sẻ chung trên Google Drive cá nhân, tạo danh mục công việc cần hoàn thành trên OneNote của mình.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 5 -->
+            <div id="assignment-5" class="assignment-content">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 5</span>
+                    <h3 class="assignment-title">Sáng tạo nội dung bánh mì Việt Nam bằng AI tạo sinh</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Ứng dụng tích hợp các công cụ AI tạo sinh khác nhau (ChatGPT cho văn bản, DALL-E cho hình ảnh, Canva AI cho thiết kế slide) để thiết kế một bài thuyết trình chuyên nghiệp, hoàn chỉnh về đề tài "Văn hóa bánh mì Việt Nam".</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Mình dùng ChatGPT lên cấu trúc 5 slide chi tiết; dùng DALL-E phác họa hình ảnh ổ bánh mì thịt nướng tả thực đầy sống động; và ứng dụng Canva AI để đồng bộ hóa màu sắc thiết kế và chuyển đổi bố cục slide tự động theo ý muốn.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">Trí tuệ nhân tạo giúp giải phóng tới 80% thời gian thiết kế, lên ý tưởng. Tuy nhiên, 20% cốt lõi còn lại của con người (bao gồm biên tập, kiểm chứng thông tin học thuật, tinh chỉnh thẩm mỹ) mới là chìa khóa tạo nên cái hồn cho tác phẩm.</div>
+                    </div>
+                </div>
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">05</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green); margin-bottom: 5px;">Trình lướt Slide thuyết trình tương tác:</h4>
+                    <p style="font-size: 0.75rem; font-style: italic; color: var(--forest-green); margin-bottom: 10px;">(Hãy nhấp mũi tên để lật xem nội dung phác thảo các slide)</p>
+                    <div class="slide-browser">
+                        <div id="slide-preview" class="slide-preview-frame">
+                            <span id="slide-num-tag" class="slide-tag">Slide 1 / 3</span>
+                            <h5 id="slide-title" style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green);">1. Lịch sử hình thành Bánh Mì</h5>
+                            <p id="slide-desc" style="font-size: 0.78rem; margin-top: 5px; color: var(--forest-green);">Bánh mì Việt Nam có nguồn gốc từ bánh baguette do người Pháp đưa vào từ thế kỷ XIX, sau đó được người Việt khéo léo biến đổi và kết hợp với hương vị truyền thống như pate, chả lụa, dưa chua để trở thành món ăn đậm đà bản sắc.</p>
+                        </div>
+                        <div class="slide-controls">
+                            <button class="slide-ctrl-btn" onclick="prevSlide()">◀ Trước</button>
+                            <button class="slide-ctrl-btn" onclick="nextSlide()">Sau ▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 6 -->
+            <div id="assignment-6" class="assignment-content">
+                <div class="assignment-info">
+                    <span class="assignment-num">Bài thực hành 6</span>
+                    <h3 class="assignment-title">Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm</h3>
+                    
+                    <div class="assignment-block">
+                        <div class="block-title">📌 Mục tiêu bài tập</div>
+                        <div class="block-text">Xây dựng ý thức tự chủ và liêm chính học thuật khi đồng hành cùng trí tuệ nhân tạo trong môi trường đại học. Đối chiếu chính sách sử dụng AI của ĐHQGHN (VNU) với các trường đại học quốc tế (Harvard, RMIT).</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🛠️ Tóm tắt quá trình thực hiện</div>
+                        <div class="block-text">Mình tiến hành phân tích ba nội dung trọng tâm trong chính sách của VNU (minh bạch sử dụng, ngăn chặn hành vi gian lận sao chép nguyên văn, tự kiểm chứng độ tin cậy thông tin). Từ đó, tự đề xuất bộ quy tắc ứng xử cá nhân và thiết kế infographic trực quan.</div>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="block-title">🌱 Bài học rút ra</div>
+                        <div class="block-text">AI là một người trợ lý đắc lực nhưng là một kẻ thay thế tồi tệ. Việc phụ thuộc quá mức sẽ thui chột tư duy phản biện độc lập của bản thân. Sử dụng AI có đạo đức là tấm khiên vững chắc nhất bảo vệ giá trị học thuật thực thụ.</div>
+                    </div>
+                </div>
+                <div class="assignment-visual">
+                    <span class="visual-accent-1">06</span>
+                    <h4 style="font-family: 'Fraunces', serif; font-size: 1rem; color: var(--leaf-green); margin-bottom: 5px;">Thẻ quy tắc ứng xử tương tác:</h4>
+                    <p style="font-size: 0.75rem; font-style: italic; color: var(--forest-green); margin-bottom: 10px;">(Hãy nhấp vào thẻ quy tắc để lật xem giải pháp hành động cụ thể)</p>
+                    <div class="principle-cards">
+                        <div class="p-card" onclick="flipPrincipleCard(this)">
+                            <div class="p-card-title">1. Tư duy trước, dùng AI sau</div>
+                            <div class="p-card-desc">Chỉ tìm đến AI sau khi bản thân đã tự nghiên cứu và hình thành khung định hướng giải quyết vấn đề.</div>
+                        </div>
+                        <div class="p-card" onclick="flipPrincipleCard(this)">
+                            <div class="p-card-title">2. Minh bạch học thuật</div>
+                            <div class="p-card-desc">Luôn ghi rõ công cụ AI đã sử dụng và tuân thủ các quy tắc trích nguồn chính xác (APA 7, MLA 9).</div>
+                        </div>
+                        <div class="p-card" onclick="flipPrincipleCard(this)">
+                            <div class="p-card-title">3. Kiểm chứng nghiêm túc</div>
+                            <div class="p-card-desc">Tuyệt đối không tin tưởng hoàn toàn dữ liệu do AI cung cấp; luôn đối chiếu lại với các nguồn lực uy tín.</div>
+                        </div>
+                        <div class="p-card" onclick="flipPrincipleCard(this)">
+                            <div class="p-card-title">4. Cá nhân hóa văn phong</div>
+                            <div class="p-card-desc">Diễn đạt lại tất cả gợi ý bằng giọng văn của mình, đồng thời bổ sung thêm các trải nghiệm cá nhân.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tổng kết & Suy ngẫm (Reflection) -->
+    <section class="section" id="reflection">
+        <div class="section-header">
+            <span class="section-subtitle">Tự phản chiếu</span>
+            <h2 class="section-title">Tổng kết & Suy ngẫm</h2>
+        </div>
+
+        <div class="reflection-container">
+            <div class="reflection-grid">
+                <div class="reflection-essay">
+                    <p>
+                        Nhìn nhận lại chặng đường hoàn thiện các bài thực hành học thuật trong tuần vừa qua, mình đã tích lũy được nhiều bài học quan trọng vượt ngoài mong đợi. Công nghệ số hay trí tuệ nhân tạo suy cho cùng chỉ là phương tiện bổ trợ, còn <strong>tư duy định hướng, sự trung thực và tính sáng tạo mang bản sắc cá nhân mới là yếu tố tạo nên giá trị cốt lõi</strong> của một sản phẩm nghiên cứu.
+                    </p>
+                    <p>
+                        Từ những bỡ ngỡ ban đầu khi thiết kế prompt hay loay hoay sắp xếp tệp tin sao cho khoa học, mình đã dần hình thành kỹ năng tự nghiên cứu, biết phản biện và kiểm chứng nghiêm túc mọi thông tin do AI cung cấp. Việc sử dụng các công cụ đúng mục đích giúp mình tiết kiệm thời gian, tăng năng suất xử lý dữ liệu liên quan đến văn hóa và ngôn ngữ Nhật Bản.
+                    </p>
+                    <p>
+                        Với tư cách là một sinh viên chuyên ngành Ngôn ngữ và Văn hóa Nhật Bản, mình cam kết sẽ tiếp tục duy trì thói quen học tập có đạo đức, tận dụng công nghệ có trách nhiệm để hỗ trợ con đường học tập, phát triển bản thân lâu dài sau này.
+                    </p>
+                </div>
+
+                <div class="reflection-stats">
+                    <div class="stat-box">
+                        <div class="stat-num">06</div>
+                        <div class="stat-label">Chuyên đề thực hành</div>
+                        <div class="stat-desc">Được thực hiện nghiêm túc từ lý thuyết cấu trúc đến ứng dụng thực tế.</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">Cam kết liêm chính</div>
+                        <div class="stat-desc">Tuyệt đối tuân thủ quy tắc minh bạch học thuật đối với mọi dòng lệnh AI.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chân trang -->
+    <footer>
+        <div class="footer-logo">HNTD<span>.</span></div>
+        <p class="footer-info">
+            Trang Digital Portfolio này được xây dựng một cách trọn vẹn bởi sinh viên Hán Nguyễn Thuỳ Dung.<br>
+            Sinh viên chuyên ngành Ngôn ngữ và Văn hoá Nhật Bản - Trường Đại học Ngoại ngữ - ĐHQGHN.
+        </p>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hán Nguyễn Thuỳ Dung. Mọi quyền được bảo lưu.</p>
+            <p>Mã sinh viên: 25042071 | Lớp: 25J11</p>
+        </div>
+    </footer>
+
+    <!-- Các kịch bản chuyển động tương tác đẹp mắt -->
+    <script>
+        // Hiệu ứng các hạt hoa cúc họa mi và hoa đào bay theo trỏ chuột
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.16) return;
+
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            const elements = ['🌸', '🌼', '✨'];
+            sparkle.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+            
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            
+            const colors = ['#F5B3B3', '#F5D061', '#4FA3D1', '#FFFFFF'];
+            sparkle.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const mx = (Math.random() - 0.5) * 80 + 'px';
+            const my = (Math.random() - 0.5) * 80 + 'px';
+            sparkle.style.setProperty('--mx', mx);
+            sparkle.style.setProperty('--my', my);
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1200);
+        });
+
+        // Tự động tạo những cánh hoa đào rơi chậm lãng mạn từ trên trời
+        const petalContainer = document.getElementById('petal-container');
+        const petalSymbols = ['🌸', '🌼', '🍃'];
+        
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.innerHTML = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+            
+            petal.style.left = Math.random() * window.innerWidth + 'px';
+            petal.style.fontSize = Math.random() * 0.8 + 0.6 + 'rem';
+            petal.style.animationDuration = Math.random() * 6 + 6 + 's';
+            petal.style.animationDelay = Math.random() * 2 + 's';
+            
+            petalContainer.appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 12000);
+        }
+
+        setInterval(createPetal, 1500);
+
+        // Thay đổi hiệu ứng của menu khi cuộn trang xuống
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Xử lý chuyển đổi Tab bài tập
+        function switchTab(event, tabId) {
+            const contents = document.querySelectorAll('.assignment-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- HÀNH ĐỘNG TƯƠNG TÁC BÀI TẬP ---
+        
+        // Bài 1: Mở/đóng cây thư mục tương tác
+        function toggleTree(element, nodeId) {
+            event.stopPropagation();
+            const node = document.getElementById(nodeId);
+            if (node) {
+                node.classList.toggle('expanded');
+                element.classList.toggle('open');
+            }
+        }
+
+        // Bài 2: Hiển thị chi tiết thẩm định tài liệu (TƯƠNG TÁC ĐẦY ĐỦ 10 NGUỒN)
+        const sourceEvaluations = {
+            'src-1': '<strong>1. Clark (1994) [Cao]:</strong> Nghiên cứu xã hội học kinh điển về tắm chung ở Nhật. Phương pháp thực chứng rõ ràng, trích dẫn nhiều, uy tín học thuật cao.',
+            'src-2': '<strong>2. Hadfield (2006) [Cao]:</strong> Phân tích sâu sắc về giao tiếp xã hội thực tế tại Nhật Bản, làm nổi bật vai trò Onsen trong kết nối phi chính thức.',
+            'src-3': '<strong>3. Hendry (2012) [Cao]:</strong> Sách chuyên khảo cung cấp khung lý thuyết lý luận rất vững chắc về cấu trúc xã hội Nhật Bản hiện đại.',
+            'src-4': '<strong>4. Koga (2013) [Cao]:</strong> Bài báo khoa học khảo cứu chuyên sâu về mặt ý nghĩa văn hóa của hoạt động tắm chung Onsen ở thời kỳ đổi mới.',
+            'src-5': '<strong>5. Allison (1994) [Cao]:</strong> Khảo sát văn hóa và tâm lý hành vi giao tiếp không rào cản trong các sinh hoạt thư giãn cộng đồng Nhật Bản.',
+            'src-6': '<strong>6. Ashkenazi (2000) [Trung bình]:</strong> Cung cấp cái nhìn mộc mạc tuy nhiên một số khảo sát xã hội học thực tế đã hơi cũ so với các tài liệu mới.',
+            'src-7': '<strong>7. JNTO [Trung bình]:</strong> Chuyên trang Cơ quan Du lịch Quốc gia Nhật. Thông tin chính thống, dễ tiếp cận nhưng mang tính quảng bá du lịch hơn là nghiên cứu.',
+            'src-8': '<strong>8. Nippon.com [Trung bình]:</strong> Bài viết phổ quát, gần gũi với đại chúng, độ xác thực thực tiễn cao nhưng tính hàn lâm học thuật chưa sâu.',
+            'src-9': '<strong>9. Japan Guide [Trung bình]:</strong> Hướng dẫn hành vi ứng xử thực tế tại Onsen rất bổ ích nhưng chỉ mang tính chất cẩm nang trải nghiệm trực quan.',
+            'src-10': '<strong>10. Rothbaum (2000) [Cao]:</strong> Có phương pháp khoa học chặt chẽ, trích dẫn học thuật đầy đủ về tâm lý phát triển và khác biệt hành vi văn hóa.'
+        };
+
+        function showSourceDetail(srcKey) {
+            const boxes = document.querySelectorAll('.source-detail-box');
+            // Ẩn tất cả và hiển thị một box duy nhất cập nhật nội dung tương tác
+            boxes.forEach(box => {
+                box.style.display = 'none';
+            });
+            const firstBox = document.getElementById('src-1');
+            if (firstBox && sourceEvaluations[srcKey]) {
+                firstBox.innerHTML = sourceEvaluations[srcKey];
+                firstBox.style.display = 'block';
+            }
+        }
+
+        // Bài 3: Giả lập kết quả Prompt AI
+        const promptReplies = {
+            basic: `<strong>Prompt cơ bản:</strong> "Giải thích AI là gì."<br><br><strong>AI phản hồi:</strong> AI là trí tuệ nhân tạo do con người tạo ra để mô phỏng suy nghĩ của con người... (Khá đơn điệu, ngôn từ học thuật khô khan, thiếu ví dụ cụ thể).`,
+            improved: `<strong>Prompt cải tiến:</strong> "Hãy giải thích khái niệm trí tuệ nhân tạo (AI) cho học sinh cấp 3. Bao gồm định nghĩa, ví dụ thực tế..."<br><br><strong>AI phản hồi:</strong> AI giống như một bộ não thông minh giúp máy tính tự đưa ra quyết định. Ví dụ: Xe tự lái, trợ lý ảo Siri hay chatbot... (Câu chữ dễ hiểu, bám sát đối tượng).`,
+            advanced: `<strong>Prompt nâng cao:</strong> "Bạn là giáo viên CNTT. Hãy giải thích trí tuệ nhân tạo theo trình tự: 1. Định nghĩa, 2. So sánh AI với con người..."<br><br><strong>AI phản hồi:</strong> Chào các em học sinh lớp 10! Thầy xin giới thiệu về AI theo mô hình so sánh giữa phản xạ máy tính với trí tuệ sinh học... (Văn phong mẫu mực, cấu trúc 5 bước hoàn chỉnh kèm tóm tắt ghi nhớ cuối bài).`
+        };
+
+        function simulatePrompt(button, mode) {
+            const tabs = document.querySelectorAll('.sim-tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            button.classList.add('active');
+
+            const win = document.getElementById('sim-window');
+            if (win && promptReplies[mode]) {
+                win.innerHTML = promptReplies[mode];
+            }
+        }
+
+        // Bài 4: Lật nhật ký dự án nhóm
+        const journalNotes = {
+            'day-1': `<strong>Ngày 1:</strong> Nhận nhiệm vụ tìm kiếm tài liệu từ nhóm trưởng. Thiết lập thư mục chia sẻ chung trên Google Drive cá nhân, tạo danh mục công việc cần hoàn thành trên OneNote của mình.`,
+            'day-3': `<strong>Ngày 3:</strong> Tìm kiếm được 5 nguồn tài liệu tiếng Nhật uy tín về AI. Tiến hành phân loại trên Drive và bắt đầu viết bản thảo nội dung trang 1-2 trực tiếp trên Google Docs.`,
+            'day-5': `<strong>Ngày 5:</strong> Xem lại lịch sử chỉnh sửa trên Google Docs để sửa các lỗi diễn đạt của đồng đội, đồng thời tiếp thu các đóng góp ý kiến thông qua tính năng bình luận trực tiếp.`,
+            'day-7': `<strong>Ngày 7:</strong> Rà soát hoàn chỉnh tài liệu thuyết trình, liên kết minh chứng hoạt động và tổng hợp kết quả học tập để nộp báo cáo cá nhân đúng hạn.`
+        };
+
+        function flipJournal(tab, dayKey) {
+            const tabs = document.querySelectorAll('.j-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const contentBox = document.getElementById('journal-content');
+            if (contentBox && journalNotes[dayKey]) {
+                contentBox.innerHTML = journalNotes[dayKey];
+            }
+        }
+
+        // Bài 5: Trình duyệt slide thuyết trình tương tác
+        const slideData = [
+            {
+                num: "Slide 1 / 3",
+                title: "1. Lịch sử hình thành Bánh Mì",
+                desc: "Bánh mì Việt Nam có nguồn gốc từ bánh baguette do người Pháp đưa vào từ thế kỷ XIX, sau đó được người Việt khéo léo biến đổi và kết hợp với hương vị truyền thống như pate, chả lụa, dưa chua để trở thành món ăn đậm đà bản sắc."
+            },
+            {
+                num: "Slide 2 / 3",
+                title: "2. Đặc điểm nổi bật của Bánh Mì",
+                desc: "Sự kết hợp hài hòa tuyệt vời giữa lớp vỏ giòn rụm bên ngoài và phần nhân béo ngậy, đậm đà bên trong. Nhiều phiên bản độc đáo theo từng vùng miền: bánh mì xíu mại, bánh mì pate trứng, bánh mì xá xíu..."
+            },
+            {
+                num: "Slide 3 / 3",
+                title: "3. Giá trị văn hóa quốc tế",
+                desc: "Bánh mì ngày nay không chỉ là một món ăn sáng tiện lợi mà đã vươn tầm thế giới, trở thành biểu tượng ẩm thực đại diện cho tính tiếp nhận và sáng tạo không ngừng của nền văn hóa Việt Nam."
+            }
+        ];
+
+        let currentSlideIdx = 0;
+
+        function updateSlideUI() {
+            const slide = slideData[currentSlideIdx];
+            document.getElementById('slide-num-tag').innerText = slide.num;
+            document.getElementById('slide-title').innerText = slide.title;
+            document.getElementById('slide-desc').innerText = slide.desc;
+        }
+
+        function prevSlide() {
+            if (currentSlideIdx > 0) {
+                currentSlideIdx--;
+                updateSlideUI();
+            }
+        }
+
+        // Bài 6: Lật xem nội dung chi tiết nguyên tắc đạo đức AI
+        function nextSlide() {
+            if (currentSlideIdx < slideData.length - 1) {
+                currentSlideIdx++;
+                updateSlideUI();
+            }
+        }
+
+        function flipPrincipleCard(card) {
+            const desc = card.querySelector('.p-card-desc');
+            if (desc) {
+                const isHidden = (desc.style.display === 'none' || desc.style.display === '');
+                desc.style.display = isHidden ? 'block' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
